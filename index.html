@@ -1,421 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="https://sbcnet.wpenginepowered.com/wp-content/uploads/2020/08/cropped-SBC-MainBrand-Digital-PrimaryMark-Color-32x32.png" sizes="32x32">
-  <title>Calvary Baptist Church</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="https://sbcnet.wpenginepowered.com/wp-content/uploads/2020/08/cropped-SBC-MainBrand-Digital-PrimaryMark-Color-32x32.png"
+      sizes="32x32"
+    />
+    <title>Calvary Baptist Church</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #4f5f51;
-      color: white;
-    }
-
-    .main-content {
-      width: 80%;
-      max-width: 900px;
-      margin: auto;
-      padding: 60px 20px 80px 20px;
-      text-align: center;
-    }
-
-    /* MASTER NAV CONTAINER */
-    .navigate {
-      background-color: #333;
-      border-top: 3px solid #D47A5B;    
-      border-bottom: 8px solid #D47A5B; 
-      padding: 10px 0;
-    }
-
-    /* THE HORIZONTAL ROW CONTAINER */
-    .navigation-links {
-      list-style-type: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center; /* <--- ADD THIS LINE HERE */
-      font-size: 28px;
-      align-items: center; 
-    }
-
-    /* INDIVIDUAL LIST ITEM SPACING */
-    .navigation-links li {
-      margin: 0 6px; 
-    }
-
-    /* THE CORE LINK STYLING */
-    .navigation-links li a {
-      color: white;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    /* THE DROPDOWN BUTTONS */
-    .dropbtn {
-      background-color: #444;
-      border: 1px solid #555;
-      border-radius: 4px;
-      width: 200px;
-      height: 60px;        
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 16px;     
-      box-sizing: border-box; 
-    }
-
-    /* THE FLAT BUTTONS */
-    .non-dropbtn {
-      background-color: #444;
-      border: 1px solid #555;
-      border-radius: 4px;
-      width: 200px;
-      height: 60px;        
-      display: flex;
-      justify-content: center; 
-      align-items: center;    
-      padding: 0 16px;
-      box-sizing: border-box;
-    }
-
-    /* ARROW LOGIC BASE */
-    .dropbtn::after {
-      content: " ▼";
-      color: #aaa;
-      font-size: 24px;
-      display: inline-block;
-      transition: transform 0.3s;
-    }
-
-    /* DROPDOWN POPUPS BASE */
-    .dropdown { 
-      position: relative;
-    }
-
-    .dropdown-content {
-      display: none;
-      position: absolute;
-      background-color: #ffffff; 
-      border: 1px solid #ccc;
-      min-width: 100%; 
-      box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-      z-index: 1;
-      top: 100%; 
-    }
-
-    .dropdown-content a {
-      color: black !important;
-      padding: 12px 16px;
-      text-align: left;
-      display: block;
-    }
-
-    .dropdown-content a:hover {
-      background-color: #f1f1f1;
-    }
-
-    /* DESKTOP ONLY RULES */
-    @media screen and (min-width: 769px) {
-      .dropdown:hover .dropdown-content {
-        display: block;
-      }
-      .dropdown:hover .dropbtn::after {
-        transform: rotate(180deg);
-        color: #D47A5B;
-      }
-      .dropbtn:hover,
-      .non-dropbtn:hover {
-        background-color: #555;
-      }
-    }
-
-    /* HOMEPAGE HERO SECTION */
-    .hero-section {
-      background: linear-gradient(
-              rgba(0, 0, 0, 0.15), 
-              rgba(0, 0, 0, 0.35), 
-              rgba(0, 0, 0, 0.15)
-            ), 
-            url("EditedVersion.png");
-            /*url("CalvaryChurchDarlington.png");*/
-
-      /*"https://i.postimg.cc/dQrqKHhb/church-exterior.png"*/
-      background-size: cover;        
-      background-position: center;   
-      background-repeat: no-repeat;
-      color: white;
-      text-align: center;
-      padding: 120px 20px;          
-      border-bottom: 5px solid #D47A5B;
-    }
-
-    .hero-section h1 {
-      font-size: 54px;
-      margin-bottom: 10px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-    }
-    
-    .hero-section p {
-      font-size: 22px;
-      color: #f1f1f1;
-      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
-    }
-
-    /* MAP LINK STYLING */
-    .map-link {
-      color: #cccccc; 
-      text-decoration: none; 
-      font-style: italic; 
-      transition: color 0.2s ease;
-    }
-    
-    .map-link:hover {
-      color: #ffffff; 
-    }
-
-    /* CLEAN WELCOME SECTION (REPLACES THE BOXES) */
-    .welcome-text {
-      line-height: 1.8;
-      font-size: 20px;
-      background-color: rgba(44, 62, 80, 0.4);
-      padding: 40px;
-      border-radius: 8px;
-      border-left: 6px solid #D47A5B;
-    }
-
-    .welcome-text h2 {
-      color: #D47A5B;
-      font-size: 32px;
-      margin-top: 0;
-    }
-
-    .cta-button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 14px 28px;
-      background-color: #D47A5B;
-      color: white;
-      text-decoration: none;
-      font-size: 18px;
-      font-weight: bold;
-      border-radius: 4px;
-      transition: background-color 0.2s ease;
-    }
-
-    .cta-button:hover {
-      background-color: #ba6042;
-    }
-
-    /* MOBILE ONLY RULES */
-    @media screen and (max-width: 768px) {
-  .hero-section {
-    background-position: 10% center;
-    padding: 80px 25px;
-  }
- /* <-- Make sure this second brace is here! */
-      
-      .hero-section h1 {
-        font-size: 36px;
-      }
-
-      .navigation-links {
-        flex-direction: column; 
-        align-items: stretch;   
-        width: 100%;
-      }
-
-      .dropbtn, 
-      .non-dropbtn {
-        width: 100%;          
-        margin: 4px 0;        
-        height: 55px;         
-        justify-content: center; 
-      }
-
-      .dropdown-content {
-        position: relative;   
-        top: 0;
-        box-shadow: none;     
-        border: none;
-        border-left: 4px solid #D47A5B; 
-        background-color: #444; 
-        width: 100%;
-        display: none; 
-      }
-
-      .dropdown-content a {
-        color: white !important;
-        padding: 14px 24px;   
-      }
-      
-      .dropdown-content a:hover {
-        background-color: #555;
-      }
-
-      .dropdown.is-open .dropdown-content {
-        display: block !important;
-      }
-      
-      .dropdown.is-open .dropbtn::after {
-        transform: rotate(180deg);
-        color: #D47A5B;
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #4f5f51;
+        color: white;
       }
 
       .main-content {
-        width: 90%;
-        padding: 30px 10px;
+        width: 80%;
+        max-width: 900px;
+        margin: auto;
+        padding: 60px 20px 80px 20px;
+        text-align: center;
       }
 
+      /* MASTER NAV CONTAINER */
+      .navigate {
+        background-color: #333;
+        border-top: 3px solid #d47a5b;
+        border-bottom: 8px solid #d47a5b;
+        padding: 10px 0;
+      }
+
+      /* THE HORIZONTAL ROW CONTAINER */
+      .navigation-links {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center; /* <--- ADD THIS LINE HERE */
+        font-size: 28px;
+        align-items: center;
+      }
+
+      /* INDIVIDUAL LIST ITEM SPACING */
+      .navigation-links li {
+        margin: 0 6px;
+      }
+
+      /* THE CORE LINK STYLING */
+      .navigation-links li a {
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      /* THE DROPDOWN BUTTONS */
+      .dropbtn {
+        background-color: #444;
+        border: 1px solid #555;
+        border-radius: 4px;
+        width: 200px;
+        height: 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 16px;
+        box-sizing: border-box;
+      }
+
+      /* THE FLAT BUTTONS */
+      .non-dropbtn {
+        background-color: #444;
+        border: 1px solid #555;
+        border-radius: 4px;
+        width: 200px;
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 16px;
+        box-sizing: border-box;
+      }
+
+      /* ARROW LOGIC BASE */
+      .dropbtn::after {
+        content: " ▼";
+        color: #aaa;
+        font-size: 24px;
+        display: inline-block;
+        transition: transform 0.3s;
+      }
+
+      /* DROPDOWN POPUPS BASE */
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #ffffff;
+        border: 1px solid #ccc;
+        min-width: 100%;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        top: 100%;
+      }
+
+      .dropdown-content a {
+        color: black !important;
+        padding: 12px 16px;
+        text-align: left;
+        display: block;
+      }
+
+      .dropdown-content a:hover {
+        background-color: #f1f1f1;
+      }
+
+      /* DESKTOP ONLY RULES */
+      @media screen and (min-width: 769px) {
+        .dropdown:hover .dropdown-content {
+          display: block;
+        }
+        .dropdown:hover .dropbtn::after {
+          transform: rotate(180deg);
+          color: #d47a5b;
+        }
+        .dropbtn:hover,
+        .non-dropbtn:hover {
+          background-color: #555;
+        }
+      }
+
+      /* HOMEPAGE HERO SECTION */
+      .hero-section {
+        background:
+          linear-gradient(
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.15)
+          ),
+          url("EditedVersion.png");
+        /*url("CalvaryChurchDarlington.png");*/
+
+        /*"https://i.postimg.cc/dQrqKHhb/church-exterior.png"*/
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        text-align: center;
+        padding: 120px 20px;
+        border-bottom: 5px solid #d47a5b;
+      }
+
+      .hero-section h1 {
+        font-size: 54px;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      }
+
+      .hero-section p {
+        font-size: 22px;
+        color: #f1f1f1;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+      }
+
+      /* MAP LINK STYLING */
+      .map-link {
+        color: #cccccc;
+
+        font-style: italic;
+        transition: color 0.2s ease;
+      }
+
+      .map-link:hover {
+        color: #ffffff;
+      }
+
+      /* CLEAN WELCOME SECTION (REPLACES THE BOXES) */
       .welcome-text {
-        padding: 24px;
+        line-height: 1.8;
+        font-size: 20px;
+        background-color: rgba(44, 62, 80, 0.4);
+        padding: 40px;
+        border-radius: 8px;
+        border-left: 6px solid #d47a5b;
+      }
+
+      .welcome-text h2 {
+        color: #d47a5b;
+        font-size: 32px;
+        margin-top: 0;
+      }
+
+      .cta-button {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 14px 28px;
+        background-color: #d47a5b;
+        color: white;
+        text-decoration: none;
         font-size: 18px;
+        font-weight: bold;
+        border-radius: 4px;
+        transition: background-color 0.2s ease;
       }
-    }
 
-    /* FOOTER STYLING */
-    .church-footer {
-      display: block;
-      width: 100%;
-      background-color: #2b302c; 
-      border: 10px solid #454d46;
-      color: #ffffff;
-      text-align: center;
-      padding: 40px 20px;
-      font-size: 14px;
-      clear: both;
-      box-sizing: border-box;
-    }
+      .cta-button:hover {
+        background-color: #ba6042;
+      }
 
-    .church-footer p {
-      margin: 5px 0;
-    }
+      /* MOBILE ONLY RULES */
+      @media screen and (max-width: 768px) {
+        .hero-section {
+          background-position: 10% center;
+          padding: 80px 25px;
+        }
+        /* <-- Make sure this second brace is here! */
 
-    .footer-social {
-      margin-top: 15px;
-    }
+        .hero-section h1 {
+          font-size: 36px;
+        }
 
-    .footer-social a {
-      color: #D47A5B; 
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: bold;
-      transition: color 0.2s ease;
-    }
+        .navigation-links {
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+        }
 
-    .footer-social a:hover {
-      color: #ffffff; 
-    }
+        .dropbtn,
+        .non-dropbtn {
+          width: 100%;
+          margin: 4px 0;
+          height: 55px;
+          justify-content: center;
+        }
 
-    .church-footer .copyright {
-      margin-top: 20px;
-      opacity: 0.6; 
-      font-size: 12px; 
-    }
-  </style>
-</head>
-<body>
+        .dropdown-content {
+          position: relative;
+          top: 0;
+          box-shadow: none;
+          border: none;
+          border-left: 4px solid #d47a5b;
+          background-color: #444;
+          width: 100%;
+          display: none;
+        }
 
-  <nav class="navigate">
-    <ul class="navigation-links">
-      <li><a class="non-dropbtn" href="index.html">Home</a></li>
-      
-      <li class="dropdown">
-        <a class="dropbtn">About Us</a>
-        <div class="dropdown-content">
-          <a href="beliefs.html">What We Believe</a>
-          <a href="leadership.html">Our Leadership</a>
-        </div>
-      </li>
-      
-      <li class="dropdown">
-        <a class="dropbtn">Mission Field</a>
-        <div class="dropdown-content">
-          <a href="africa.html">Hope to Africa</a>
-          <a href="darlington.html">Outreach</a>
-        </div>
-      </li>
-      
-      <li><a class="non-dropbtn" href="sermons.html">Sermons</a></li>
-      
-      <li><a class="non-dropbtn" href="resources.html">Resources</a></li>
-    </ul>
-  </nav>
+        .dropdown-content a {
+          color: white !important;
+          padding: 14px 24px;
+        }
 
-  <header class="hero-section">
-    <h1>Welcome To Calvary</h1>
-    <p><strong>Service Times:</strong> Sundays at 10:30 AM</p>
-    <p>
-      <strong>Location:</strong> 
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=505+West+Smith+Avenue+Darlington+SC" target="_blank" rel="noopener noreferrer">
-        505 West Smith Avenue, Darlington SC
-      </a>
-    </p>
-  </header>
+        .dropdown-content a:hover {
+          background-color: #555;
+        }
 
-  <main class="main-content">
-    <section class="welcome-text">
-      <h2>Join Us This Sunday</h2>
+        .dropdown.is-open .dropdown-content {
+          display: block !important;
+        }
+
+        .dropdown.is-open .dropbtn::after {
+          transform: rotate(180deg);
+          color: #d47a5b;
+        }
+
+        .main-content {
+          width: 90%;
+          padding: 30px 10px;
+        }
+
+        .welcome-text {
+          padding: 24px;
+          font-size: 18px;
+        }
+      }
+
+      /* FOOTER STYLING */
+      .church-footer {
+        display: block;
+        width: 100%;
+        background-color: #2b302c;
+        border: 10px solid #454d46;
+        color: #ffffff;
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 14px;
+        clear: both;
+        box-sizing: border-box;
+      }
+
+      .church-footer p {
+        margin: 5px 0;
+      }
+
+      .footer-social {
+        margin-top: 15px;
+      }
+
+      .footer-social a {
+        color: #d47a5b;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: bold;
+        transition: color 0.2s ease;
+      }
+
+      .footer-social a:hover {
+        color: #ffffff;
+      }
+
+      .church-footer .copyright {
+        margin-top: 20px;
+        opacity: 0.6;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navigate">
+      <ul class="navigation-links">
+        <li><a class="non-dropbtn" href="index.html">Home</a></li>
+
+        <li class="dropdown">
+          <a class="dropbtn">About Us</a>
+          <div class="dropdown-content">
+            <a href="beliefs.html">What We Believe</a>
+            <a href="leadership.html">Our Leadership</a>
+          </div>
+        </li>
+
+        <li class="dropdown">
+          <a class="dropbtn">Mission Field</a>
+          <div class="dropdown-content">
+            <a href="africa.html">Hope to Africa</a>
+            <a href="darlington.html">Outreach</a>
+          </div>
+        </li>
+
+        <li><a class="non-dropbtn" href="sermons.html">Sermons</a></li>
+
+        <li><a class="non-dropbtn" href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero-section">
+      <h1>Welcome To Calvary</h1>
+      <p><strong>Service Times:</strong> Sundays at 10:30 AM</p>
       <p>
-        Whether you are searching for a church home or you are being lead to the Creator, you are welcome here at Calvary Baptist Church. We invite you to join us as we worship in fellowship, grow in Christ, and serve in love.
+        <strong>Location:</strong>
+        <a
+          class="map-link"
+          href="https://www.google.com/maps/search/?api=1&query=505+West+Smith+Avenue+Darlington+SC"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          505 West Smith Avenue, Darlington SC
+        </a>
       </p>
-      <a href="sermons.html" class="cta-button">Watch Recent Sermons</a>
-    </section>
-  </main>
+    </header>
 
-  <footer class="church-footer">
-    <p><strong>Calvary Baptist Church</strong> | 505 West Smith Avenue, Darlington, SC 29501 | (843) 123-4567</p>
-    <p>Sunday Services: 10:30 AM</p>
-    <p>Wesenday Night: bible study 6:00 PM</p>
-    
-    <p class="footer-social">
-      <a href="https://www.facebook.com/YOUR-CHURCH-PAGE-HERE" target="_blank" rel="noopener noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-        </svg>
-        <span>Follow us on Facebook</span>
-      </a>
-    </p>
+    <main class="main-content">
+      <section class="welcome-text">
+        <h2>Join Us This Sunday</h2>
+        <p>
+          Whether you are searching for a church home or you are being lead to
+          the Creator, you are welcome here at Calvary Baptist Church. We invite
+          you to join us as we worship in fellowship, grow in Christ, and serve
+          in love.
+        </p>
+        <a href="sermons.html" class="cta-button">Watch Recent Sermons</a>
+      </section>
+    </main>
 
-    <p class="copyright">&copy; 2026 Calvary Baptist Church. All rights reserved.</p>
-  </footer>
+    <footer class="church-footer">
+      <p>
+        <strong>Calvary Baptist Church</strong> | 505 West Smith Avenue,
+        Darlington, SC 29501 | (843) 123-4567
+      </p>
+      <p>Sunday Services: 10:30 AM</p>
+      <p>Wesenday Night: bible study 6:00 PM</p>
 
-  <script>
-    const dropdowns = document.querySelectorAll('.dropdown');
+      <p class="footer-social">
+        <a
+          href="https://www.facebook.com/YOUR-CHURCH-PAGE-HERE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor"
+          >
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+            />
+          </svg>
+          <span>Follow us on Facebook</span>
+        </a>
+      </p>
 
-    dropdowns.forEach(dropdown => {
-      const button = dropdown.querySelector('.dropbtn');
-      
-      if (button) {
-        button.addEventListener('click', function(event) {
-          if (window.innerWidth <= 768) {
-            event.preventDefault(); 
-            event.stopPropagation(); 
-            
-            dropdown.classList.toggle('is-open');
-            
-            dropdowns.forEach(otherDropdown => {
-              if (otherDropdown !== dropdown) {
-                otherDropdown.classList.remove('is-open');
-              }
-            });
-          }
-        });
-      }
-    });
+      <p class="copyright">
+        &copy; 2026 Calvary Baptist Church. All rights reserved.
+      </p>
+    </footer>
 
-    window.addEventListener('click', function() {
-      dropdowns.forEach(dropdown => {
-        dropdown.classList.remove('is-open');
+    <script>
+      const dropdowns = document.querySelectorAll(".dropdown");
+
+      dropdowns.forEach((dropdown) => {
+        const button = dropdown.querySelector(".dropbtn");
+
+        if (button) {
+          button.addEventListener("click", function (event) {
+            if (window.innerWidth <= 768) {
+              event.preventDefault();
+              event.stopPropagation();
+
+              dropdown.classList.toggle("is-open");
+
+              dropdowns.forEach((otherDropdown) => {
+                if (otherDropdown !== dropdown) {
+                  otherDropdown.classList.remove("is-open");
+                }
+              });
+            }
+          });
+        }
       });
-    });
-  </script>
 
-</body>
+      window.addEventListener("click", function () {
+        dropdowns.forEach((dropdown) => {
+          dropdown.classList.remove("is-open");
+        });
+      });
+    </script>
+  </body>
 </html>
